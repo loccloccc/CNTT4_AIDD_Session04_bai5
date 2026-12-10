@@ -1,7 +1,7 @@
 # Yêu cầu cho lệnh `rename`
 
-Họ tên: ...
-Lớp: ...
+Họ tên: Dương Đức Lộc
+Lớp: HN-CNTT4
 
 Nhiệm vụ: viết khung bốn phần cho lệnh mới `rename`, dựa trên `HOP_DONG.md` (hợp đồng app hiện tại) và đề bài bên dưới. Việc giao cho agent làm ở Chặng 5 của `../CAC_BUOC.md`.
 
@@ -21,11 +21,17 @@ Thêm lệnh `rename <số> <tên mới>`: đổi tên một việc đã có.
 Giữ đúng bốn nhãn đầu dòng. Tiêu chí hoàn thành 5 đến 7 gạch; mỗi gạch là một lệnh cụ thể cộng kết quả mong đợi.
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Bổ sung lệnh rename <số> <tên mới> vào ứng dụng Todo để cho phép người dùng đổi tên một công việc đã tồn tại.
+Bối cảnh: Ứng dụng Todo được viết bằng Node.js trong file todo.js, hiện có ba lệnh add, list, done. Dữ liệu công việc được lưu trong file todos.json cùng thư mục với todo.js. Cần bổ sung lệnh rename để đổi tên công việc theo số thứ tự trong danh sách.
+Ràng buộc: Chỉ được sửa file todo.js. Không cài đặt gói npm, không thay đổi cấu trúc hoặc cách lưu dữ liệu của todos.json. Không làm thay đổi hành vi của ba lệnh add, list, done. Khi đổi tên phải giữ nguyên số thứ tự, trạng thái hoàn thành/chưa hoàn thành và dữ liệu của các công việc khác. Nếu đổi tên thất bại thì dữ liệu phải được giữ nguyên.
 Tiêu chí hoàn thành:
-- ...
+- Chạy `node todo.js rename 1 Gửi lịch demo`: In `Đã đổi tên #1: <tên cũ> -> Gửi lịch demo`; chạy `node todo.js list` thấy công việc số 1 có tên mới.
+- Chạy `node todo.js rename abc Tên mới`: In một dòng thông báo số không hợp lệ, thoát mã 1 và dữ liệu không thay đổi.
+- Chạy `node todo.js rename 999 Tên mới`: In một dòng thông báo không tìm thấy công việc, thoát mã 1 và dữ liệu không thay đổi.
+- Chạy `node todo.js rename 1`: In một dòng thông báo thiếu tên mới, thoát mã 1 và dữ liệu không thay đổi.
+- Chạy `node todo.js rename 1 "   "`: In một dòng thông báo tên mới rỗng, thoát mã 1 và dữ liệu không thay đổi.
+- Chạy `node todo.js add "Công việc kiểm tra"` và `node todo.js list`: Công việc được thêm và hiển thị đúng như hành vi cũ.
+- Chạy `node todo.js done 1` và `node todo.js list`: Công việc số 1 được đánh dấu hoàn thành đúng như hành vi cũ.
 ```
 
 ## Tự kiểm
