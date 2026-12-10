@@ -41,20 +41,43 @@ function list() {
   }
 }
 
-function done(args) {
-  const text = args[0] || '';
+function parseIdText(raw) {
+  const text = raw || '';
   if (!/^\d+$/.test(text)) fail(`Số việc không hợp lệ: "${text}".`);
+  return text;
+}
+
+function findTask(data, idText) {
+  const task = data.tasks.find(t => t.id === Number(idText));
+  if (!task) fail(`Không có việc #${idText}.`);
+  return task;
+}
+
+function done(args) {
+  const idText = parseIdText(args[0]);
   const data = load();
-  const task = data.tasks.find(t => t.id === Number(text));
-  if (!task) fail(`Không có việc #${text}.`);
+  const task = findTask(data, idText);
   task.done = true;
   save(data);
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function rename(args) {
+  const idText = parseIdText(args[0]);
+  if (args.length < 2) fail('Thiếu tên mới.');
+  const newTitle = args.slice(1).join(' ').trim();
+  if (newTitle === '') fail('Tên mới không được rỗng.');
+  const data = load();
+  const task = findTask(data, idText);
+  const oldTitle = task.title;
+  task.title = newTitle;
+  save(data);
+  console.log(`Đã đổi tên #${task.id}: ${oldTitle} -> ${task.title}`);
+}
+
 const [command, ...args] = process.argv.slice(2);
-const commands = { add, list, done };
-if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+const commands = { add, list, done, rename };
+if (!Object.hasOwn(commands, command)) {
+  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> <tên mới>');
 }
 commands[command](args);
